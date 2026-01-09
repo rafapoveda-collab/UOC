@@ -56,28 +56,38 @@ inventory: Dict[Tuple[str, str], Product] = {}
 
 def add_product(name: str, category: str, quantity: int, price: float) -> Product:
     # Complete the code
-    pass
     key = (name, category)
-    if key in :
-        existing_product = 
-        existing_product. += 
-        existing_product. = 
-    else:
-         = Product
-    return 
+    if key in inventory:
+        existing_product = inventory [key]
+        existing_product.quantity += quantity
+        existing_product.price = price
+        return existing_product
+    else:                                                 # Crea el producto.
+        product = Product(name, category, quantity, price)
+        inventory[key] = product
+        return product
 
 
 def list_products() -> str:
     # Complete the code
-    pass
-    for product in :
-            (f"{product.name} ({product.category}) - {product.quantity} units at ${product.price} each")
-        return
+    if not inventory:
+        return "Inventory is empty."
 
+    lines: List[str] = []
+    for product in inventory.values():
+        lines.append(
+            f"{product.name} ({product.category}) - "
+            f"{product.quantity} units at ${product.price} each"
+        )
+    return "\n".join(lines)
 
 def find_product(name: str, category: str) -> Optional[Product]:
     # Write here your code
-    pass
+    key = (name, category)
+    if key in inventory:
+        return inventory[key]
+    else:
+        return None
 
 
 # Para probar el código, descomenta las siguientes líneas

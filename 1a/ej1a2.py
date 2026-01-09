@@ -13,7 +13,9 @@ Funciones a desarrollar:
         - `datetime_start` (datetime): Fecha y hora de inicio del evento.
         - `timezone_str` (str): Identificador de la zona horaria del evento.
 
-- `time_until_event(event: Dict[str, str]) -> timedelta`:
+- `time_until_
+
+event(event: Dict[str, str]) -> timedelta`:
     Descripción:
     Calcula el tiempo restante hasta el inicio de un evento dado.
     Parámetros:
@@ -67,22 +69,58 @@ import pytz
 
 def create_event(name: str, datetime_start: datetime, timezone_str: str) -> Dict[str, str]:
     # Write here your code
-    pass
+    
+    timezone = pytz.timezone(timezone_str)
+    
+    datetime_start_tz = timezone.localize(datetime_start)
+        
+    return {
+        "name":name,
+        "datetime_start": datetime_start_tz,
+        "timezone": timezone_str
+    }
 
 
 def time_until_event(event: Dict[str, str]) -> timedelta:
     # Write here your code
-    pass
+    event_datetime = event ["datetime_start"]
+    
+    timezone = pytz.timezone(event["timezone"])
 
+    now = datetime.now(timezone)
+
+    return event_datetime - now
+    
 
 def change_event_timezone(event: Dict[str, str], new_timezone_str: str) -> Dict[str, str]:
     # Write here your code
-    pass
+    new_timezone = pytz.timezone(new_timezone_str)
+
+    new_datetime = event["datetime_start"].astimezone(new_timezone)
+
+    return {
+        "name": event["name"],
+        "datetime_start": new_datetime,
+        "timezone": new_timezone_str
+    }
 
 
 def find_next_event(events: List[Dict[str, str]]) -> Optional[Dict[str, str]]:
     # Write here your code
-    pass
+    now_utc = datetime.now(pytz.UTC)
+
+    future_events = [
+        event for event in events
+        if event["datetime_start"].astimezone(pytz.UTC) > now_utc
+    ]
+
+    if not future_events:
+        return None
+
+    return min(
+        future_events,
+        key=lambda event: event["datetime_start"].astimezone(pytz.UTC)
+    )
 
 
 # Para probar el código, descomenta las siguientes líneas

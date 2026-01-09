@@ -38,25 +38,29 @@ from typing import ByteString, Union
 
 def text_to_bytes(text: str) -> bytes:
     # Write here your code
-    pass
+    return text.encode("utf-8")
 
 
 def reverse_bytes(bytes_data: ByteString) -> bytearray:
     # Write here your code
-    pass
+    #invertir la orden con slicing [::-1]
+    return bytearray (bytes_data[::-1])
 
 
 def increment_bytearray_rollover(byte_array: bytearray) -> bytearray:
     # Write here your code
-    pass
+    # incrementa en 1 el valor de cada byte, volviendo a 0 si se supera el valor máximo de un byte (255).
+    for i in range(len(byte_array)):
+        byte_array[i] = (byte_array[i]+1) %256
+        return byte_array
 
 
 def bytes_to_text(bytes_data: Union[bytes, bytearray]) -> str:
     # Write here your code
-    pass
+    return bytes_data.decode("utf-8")
 
 
-# Para probar el código, descomenta las siguientes líneas
+#Para probar el código, descomenta las siguientes líneas
 # if __name__ == "__main__":
 #     original_text = "Hola Mundo!"
 #     original_bytes = text_to_bytes(original_text)

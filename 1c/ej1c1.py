@@ -44,50 +44,51 @@ from typing import List
 def quicksort(arr: List[int]) -> List[int]:
     if len(arr) <= 1:
         return arr
-    pivot = 
-    left = 
-    middle = 
-    right = 
+    pivot = arr[len(arr)//2]
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+
     return quicksort(left) + middle + quicksort(right)
 
-
-def mergesort(arr: List[int]) -> List[int]:
+def mergesort(arr):
     if len(arr) <= 1:
         return arr
-    middle = 
-    left = 
-    right = 
+
+    mid = len(arr)//2
+    left = mergesort(arr[:mid])
+    right = mergesort(arr[mid:])
+
     return merge(left, right)
 
-
 def merge(left: List[int], right: List[int]) -> List[int]:
-    result =
+    result =List[int]=[]
     while left and right:
-        if left[0] < 
-            result.append()
+        if left[0] < right[0]:
+            result.append(left)
         else:
-            result.append()
+            result.append(right)
     result.extend()
     return result
 
 
 # Para probar el código, descomenta las siguientes líneas
-# if __name__ == "__main__":
-#     sizes = [100]  
-#     for size in sizes:
-#         test_array = [random.randint(1, 100) for _ in range(size)]
-        
-#         print(f"\nOriginal array (first 10 elements of {size}):")
-#         print(test_array[:10])  
-        
-#         start = time.time()
-#         sorted_array_quicksort = quicksort(test_array.copy())
-#         end_time = time.time() - start
-#         print(f"Quicksort on {size} elements took: {end_time:.5f} seconds.")
-#         print("First 10 elements after Quicksort:", sorted_array_quicksort[:10])
-        
-#         start = time.time()
-#         sorted_array_mergesort = mergesort(test_array.copy())
-#         end_time = time.time() - start
-#         print(f"Mergesort on {size} elements took: {end_time:.5f} seconds.")
-#         print("First 10 elements after Mergesort:", sorted_array_mergesort[:10])
+if __name__ == "__main__":
+    sizes = [100]  
+    for size in sizes:
+        test_array = [random.randint(1, 100) for _ in range(size)]
+        # 
+        print(f"\nOriginal array (first 10 elements of {size}):")
+        print(test_array[:10])  
+        # 
+        start = time.time()
+        sorted_array_quicksort = quicksort(test_array.copy())
+        end_time = time.time() - start
+        print(f"Quicksort on {size} elements took: {end_time:.5f} seconds.")
+        print("First 10 elements after Quicksort:", sorted_array_quicksort[:10])
+        # 
+        start = time.time()
+        sorted_array_mergesort = mergesort(test_array.copy())
+        end_time = time.time() - start
+        print(f"Mergesort on {size} elements took: {end_time:.5f} seconds.")
+        print("First 10 elements after Mergesort:", sorted_array_mergesort[:10])
